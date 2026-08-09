@@ -134,7 +134,7 @@ def convert_text_to_speech(text: str, lang_code: str) -> io.BytesIO:
         st.error(f"Text-to-Speech Generation Error: {str(e)}")
         return None
 
-api_key_env = 'AQ.Ab8RN6Lr8weuuBhHp4HM0F0_kVzWNBojzw7Bxxg6HDe7ng22Lw' # os.environ.get("GEMINI_API_KEY", "")
+api_key_env = os.environ.get("GEMINI_API_KEY", "")
 try:
     if not api_key_env and "GEMINI_API_KEY" in st.secrets:
         api_key_env = st.secrets["GEMINI_API_KEY"]
